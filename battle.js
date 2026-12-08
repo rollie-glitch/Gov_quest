@@ -204,9 +204,9 @@ function resolve(d,keep,hit){
   $('rl').innerHTML=`<p class="rollline">${roll}</p>`;
   answerPop(roll,collapsed?'toTown':dead?'victory':'nextQ',collapsed?'retreat to town':dead?'claim victory':'keep fighting');
 }
-/* After every fight answer: a popup that can only be closed by clicking the correct answer. */
+/* After every fight answer: a popup that can only be closed by clicking the explanation. */
 /* Its styles live here, not in battle.css, so the popup works even if an older battle.css is cached or wasn't re-uploaded. */
-const POPCSS=`/* Answer popup: closed only by clicking the correct answer */
+const POPCSS=`/* Answer popup: closed only by clicking the explanation */
 .bpop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:#05031acc;backdrop-filter:blur(3px);animation:bpopIn .2s both}
 @keyframes bpopIn{from{opacity:0}to{opacity:1}}
 .bpop-card{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:linear-gradient(#1f1850,#120d33);border:3px solid var(--ok);border-radius:18px;padding:22px 22px 18px;box-shadow:0 20px 60px #000,0 0 30px #2ee59d55;display:flex;flex-direction:column;gap:12px;animation:bpopUp .25s both}
@@ -216,12 +216,14 @@ const POPCSS=`/* Answer popup: closed only by clicking the correct answer */
 .bpop-q{margin:0;background:#f6f1df;color:#1d1640;border-radius:12px;padding:14px 16px;font-size:18px;font-weight:600;line-height:1.35}
 .bpop-pick{margin:0;color:var(--soft);font-size:15px}.bpop-pick s{color:var(--bad);text-decoration-thickness:2px}
 .bpop-lab{font-family:var(--px);font-size:9px;line-height:1.6;color:var(--gold)}
-.bpop-ans{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 18px;border-radius:14px;border:3px solid var(--ok);background:#0f3d2c;color:#fff;font:inherit;font-size:20px;font-weight:800;text-align:left;cursor:pointer;box-shadow:0 5px 0 #0a6b45,0 0 18px #2ee59d66;animation:bpopPulse 1.6s ease-in-out infinite}
-.bpop-ans:hover{background:#13513a}.bpop-ans:active{transform:translateY(3px);box-shadow:0 2px 0 #0a6b45}
+.bpop-right{margin:0;display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:14px;border:2px solid #2ee59d88;background:#0f3d2c;color:#fff;font-size:19px;font-weight:800;line-height:1.3}
+.bpop-right small{display:block;font-family:var(--px);font-size:8px;font-weight:400;color:#9be8c6;margin-bottom:4px}
+.bpop-right .ck{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#05231a;font-size:18px}
+.bpop-ans{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 16px;border-radius:14px;border:3px solid var(--gold);background:#1a1442;color:var(--ink);font:inherit;font-size:16px;font-weight:500;line-height:1.45;text-align:left;cursor:pointer;box-shadow:0 5px 0 #b8901a,0 0 18px #ffd23f55;animation:bpopPulse 1.6s ease-in-out infinite}
+.bpop-ans:hover{background:#2a2160}.bpop-ans:active{transform:translateY(3px);box-shadow:0 2px 0 #b8901a}
 .bpop-ans:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.bpop-ans .ck{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#05231a;font-size:18px}
-@keyframes bpopPulse{50%{box-shadow:0 5px 0 #0a6b45,0 0 30px #2ee59daa}}
-.bpop-x{margin:0;font-size:16px;line-height:1.45}
+.bpop-ans .go{flex:none;margin-left:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1a1033;font-size:14px}
+@keyframes bpopPulse{50%{box-shadow:0 5px 0 #b8901a,0 0 30px #ffd23faa}}
 .bpop-roll{margin:0;color:var(--soft);font-size:14px;line-height:1.45;border-top:1px solid var(--line);padding-top:10px}
 @media(prefers-reduced-motion:reduce){.bpop,.bpop-card,.bpop-ans{animation:none}}`;
 function popStyles(){if(document.getElementById('bpop-css'))return;const st=document.createElement('style');st.id='bpop-css';st.textContent=POPCSS;document.head.appendChild(st)}
@@ -233,9 +235,9 @@ function answerPop(roll,id,what){
       <span class="bpop-tag" id="bpopT">${ok?'CORRECT! YOU ATTACKED WITH ADVANTAGE':'NOT QUITE. YOU ATTACKED WITH DISADVANTAGE'}</span>
       <p class="bpop-q">${esc(q.review||q.t)}</p>
       ${ok?'':`<p class="bpop-pick">You picked: <s>${esc(picked)}</s></p>`}
-      <small class="bpop-lab">THE CORRECT ANSWER · CLICK IT TO ${esc(what.toUpperCase())}</small>
-      <button class="bpop-ans" id="${id}"><span class="ck">✓</span><span>${esc(right)}</span></button>
-      <p class="bpop-x">${esc(q.x)}</p>
+      <p class="bpop-right"><span class="ck">✓</span><span><small>CORRECT ANSWER</small>${esc(right)}</span></p>
+      <small class="bpop-lab">WHY · CLICK THE EXPLANATION TO ${esc(what.toUpperCase())}</small>
+      <button class="bpop-ans" id="${id}"><span>${esc(q.x)}</span><span class="go" aria-hidden="true">▶</span></button>
       <p class="bpop-roll">${roll}</p></div></div>`);
     const b=$(id);if(b)b.focus({preventScroll:true})};
   if(reduce)show();else setTimeout(show,750);
@@ -321,7 +323,8 @@ function replay(){C.enc=0;C.phase='intro';save();intro()}
 
 /* ---------- input ---------- */
 function onClick(e){const t=e.target.closest('button');if(!t)return;const id=t.id;
-  if(t.classList.contains('bpop-ans')){const p=$('bpop');if(p)p.remove()}
+  const bp=t.closest('#bpop');if(bp){if(bp.dataset.used)return;bp.dataset.used=1;bp.remove();window.__bpGuard=Date.now()+400}
+  if(t.classList.contains('opt')&&Date.now()<(window.__bpGuard||0))return; /* a double-click on the popup must not answer the next question */
   if(t.classList.contains('opt'))return answer(+t.dataset.i);
   if(t.dataset.item)return useItem(t.dataset.item);
   if(t.dataset.buy)return buyItem(t.dataset.buy);
@@ -337,7 +340,7 @@ function onClick(e){const t=e.target.closest('button');if(!t)return;const id=t.i
    replay,exit(){window.BATTLE_ACTIVE=false;OPTS.onExit&&OPTS.onExit()}};
   if(A[id])A[id]();
 }
-function onKey(e){if(!window.BATTLE_ACTIVE)return;const n=+e.key;if(n>=1&&n<=9){const b=document.querySelector(`.bt .opt[data-i="${n-1}"]`);if(b&&!b.disabled)answer(n-1)}}
+function onKey(e){if(!window.BATTLE_ACTIVE||Date.now()<(window.__bpGuard||0))return;const n=+e.key;if(n>=1&&n<=9){const b=document.querySelector(`.bt .opt[data-i="${n-1}"]`);if(b&&!b.disabled)answer(n-1)}}
 
 window.Battle={mount,load,BADGES,chapters:()=>window.CHAPTERS};
 })();
