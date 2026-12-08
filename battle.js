@@ -200,11 +200,26 @@ function resolve(d,keep,hit){
   let collapsed=false;if(H.hp<=0){collapsed=true;H.hp=0;C.enc=Math.max(0,C.enc-2);C.phase='town';C.knocked=true;H.combo=0}
   save();refreshHud();
   const dead=F.hp<=0&&!collapsed;
-  $('rl').innerHTML=`<p class="rollline">Rolled ${d[0]} and ${d[1]}, kept <b>${keep}</b>${bonus()?` + ${bonus()} combo = <b>${keep+bonus()}</b>`:''} vs. armor ${curAC()}${keep===20?' (natural 20 always hits)':keep===1?' (natural 1 always misses)':''}: ${msg}. ${extra.map(esc).join(' ')}${collapsed?` <b style="color:var(--bad)">You're out of health!</b> You retreat to Haven, and the wasteland reclaims some ground: you'll restart from enemy ${C.enc+1}.`:''}</p>
-    <div class="row"><button class="btn" id="${collapsed?'toTown':dead?'victory':'nextQ'}">${collapsed?'Retreat to town':dead?'Claim victory':'Keep fighting'}</button></div>`;
-  const b=$(collapsed?'toTown':dead?'victory':'nextQ');if(b)b.focus({preventScroll:true});
+  const roll=`Rolled ${d[0]} and ${d[1]}, kept <b>${keep}</b>${bonus()?` + ${bonus()} combo = <b>${keep+bonus()}</b>`:''} vs. armor ${curAC()}${keep===20?' (natural 20 always hits)':keep===1?' (natural 1 always misses)':''}: ${msg}. ${extra.map(esc).join(' ')}${collapsed?` <b style="color:var(--bad)">You're out of health!</b> You retreat to Haven, and the wasteland reclaims some ground: you'll restart from enemy ${C.enc+1}.`:''}`;
+  $('rl').innerHTML=`<p class="rollline">${roll}</p>`;
+  answerPop(roll,collapsed?'toTown':dead?'victory':'nextQ',collapsed?'retreat to town':dead?'claim victory':'keep fighting');
 }
-function nextQ(){F.lock=false;$('dice').innerHTML='';if(F.st.i<F.steps.length-1){F.st.i++;paint(false);ask()}else crisis(false)}
+/* After every fight answer: a popup that can only be closed by clicking the correct answer. */
+function answerPop(roll,id,what){
+  const q=F.steps[F.st.i],ok=F.st.marks[F.st.i]===1,right=q.o[q.a],picked=q.o[F.st.picks[F.st.i]];
+  const show=()=>{const bt=ROOT.querySelector('.bt');if(!bt||!F||F.mode!=='fight')return;const old=$('bpop');if(old)old.remove();
+    bt.insertAdjacentHTML('beforeend',`<div class="bpop" id="bpop" role="dialog" aria-modal="true" aria-labelledby="bpopT"><div class="bpop-card ${ok?'ok':'no'}">
+      <span class="bpop-tag" id="bpopT">${ok?'CORRECT! YOU ATTACKED WITH ADVANTAGE':'NOT QUITE. YOU ATTACKED WITH DISADVANTAGE'}</span>
+      <p class="bpop-q">${esc(q.review||q.t)}</p>
+      ${ok?'':`<p class="bpop-pick">You picked: <s>${esc(picked)}</s></p>`}
+      <small class="bpop-lab">THE CORRECT ANSWER · CLICK IT TO ${esc(what.toUpperCase())}</small>
+      <button class="bpop-ans" id="${id}"><span class="ck">✓</span><span>${esc(right)}</span></button>
+      <p class="bpop-x">${esc(q.x)}</p>
+      <p class="bpop-roll">${roll}</p></div></div>`);
+    const b=$(id);if(b)b.focus({preventScroll:true})};
+  if(reduce)show();else setTimeout(show,750);
+}
+function nextQ(){F.lock=false;const p=$('bpop');if(p)p.remove();$('dice').innerHTML='';if(F.st.i<F.steps.length-1){F.st.i++;paint(false);ask()}else crisis(false)}
 function victory(){
   const en=F.en,boss=en.boss,mult=F.risky?2:1;
   const firstTime=C.enc>=(C.best||0);
@@ -285,6 +300,7 @@ function replay(){C.enc=0;C.phase='intro';save();intro()}
 
 /* ---------- input ---------- */
 function onClick(e){const t=e.target.closest('button');if(!t)return;const id=t.id;
+  if(t.classList.contains('bpop-ans')){const p=$('bpop');if(p)p.remove()}
   if(t.classList.contains('opt'))return answer(+t.dataset.i);
   if(t.dataset.item)return useItem(t.dataset.item);
   if(t.dataset.buy)return buyItem(t.dataset.buy);
