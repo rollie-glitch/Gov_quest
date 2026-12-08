@@ -108,11 +108,11 @@ details.wall{margin-top:18px}details.wall summary{cursor:pointer;font-family:var
 .lay-sticky .plate small,.lay-sticky .taunt{display:none}
 .lay-sticky .foe{width:clamp(100px,12vw,120px)}.lay-sticky .foe.boss{width:clamp(120px,14vw,150px)}.lay-sticky .hero{width:clamp(70px,8vw,86px)}
 /* Cockpit: arena and crisis side by side, the card under the arena and the answers under the crisis */
-.lay-cockpit .field{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"arena ticket" "graph q";grid-template-rows:auto 1fr}
+.lay-cockpit .field{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"arena ticket" "arena q" "graph q";grid-template-rows:auto auto 1fr}
 .lay-cockpit .arena{height:240px}
 .lay-cockpit .plate small,.lay-cockpit .taunt{display:none}
 .lay-cockpit .foe{width:120px}.lay-cockpit .foe.boss{width:150px}.lay-cockpit .hero{width:84px}
-.lay-cockpit .field>.crt{margin-top:-4px}
+.lay-cockpit .field>.q{margin-top:-4px}
 /* Floating: the arena becomes a corner window when it scrolls away */
 .lay-float .aslot{height:clamp(240px,30vw,300px)}
 .arena.pip{position:fixed;left:14px;bottom:14px;width:min(360px,52vw);height:210px;z-index:45;border-width:5px;box-shadow:0 10px 40px #000,0 0 30px #a3ff3c66;animation:pipin .25s both}
