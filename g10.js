@@ -1,0 +1,75 @@
+/* Unit 10: Civil Rights, Affirmative Action, Women's Rights (AP Unit 3 topics 3.11–3.15) */
+CIV.unit({n:10,title:'Equal Justice',neon:'#ff8fb1',ap:'AP Unit 3 · Civil Rights',
+ lede:'From the Emancipation Proclamation to Brown v. Board to the end of race-conscious admissions, trace the long fight for equal protection. Match amendments, laws, and cases, and choose the right level of scrutiny.',
+ hint:'The 14th Amendment\'s Equal Protection Clause is the main tool for civil rights cases. Social movements (like the one in Letter from Birmingham Jail) pushed Congress and the courts to act.',
+ decks:[
+ {name:'Which amendment?',ask:'Which amendment is this?',intro:'Match each right to the amendment that guarantees it.',
+  hint:'13th: ends slavery. 14th: citizenship, due process, equal protection. 15th: no race barrier to voting. 19th: women vote. 24th: no poll taxes. 26th: voting age 18.',
+  bins:['13th','14th','15th','19th','24th','26th'],cards:[
+  ['Abolishes slavery in the United States.',0,'The 13th Amendment was ratified in 1865.'],
+  ['Guarantees all persons "equal protection of the laws."',1,'The Equal Protection Clause is in the 14th Amendment (1868).'],
+  ['The right to vote can\'t be denied because of race or color.',2,'The 15th Amendment was ratified in 1870.'],
+  ['Women gain the right to vote.',3,'The 19th Amendment was ratified in 1920.'],
+  ['Bans poll taxes in federal elections.',4,'The 24th Amendment was ratified in 1964.'],
+  ['Lowers the voting age to 18.',5,'The 26th Amendment was ratified in 1971, during the Vietnam War.'],
+  ['Makes anyone born in the U.S. a citizen.',1,'The 14th Amendment\'s Citizenship Clause.'],
+  ['Turned the goal of the Emancipation Proclamation into permanent, nationwide law.',0,'AP required document (added for 2026-27). The Proclamation freed enslaved people in Confederate states; the 13th Amendment ended slavery everywhere.']]},
+ {name:'Laws and landmarks',ask:'Which law or decision is this?',intro:'Name the law or ruling behind each change.',
+  hint:'Plessy (1896): separate but equal. Brown (1954): school segregation unconstitutional. Civil Rights Act (1964): bans discrimination in public places and jobs. Voting Rights Act (1965): ends literacy tests, federal oversight. Title IX (1972): no sex discrimination in schools.',
+  bins:['Plessy v. Ferguson','Brown v. Board','Civil Rights Act of 1964','Voting Rights Act of 1965','Title IX'],cards:[
+  ['"Separate but equal" is ruled constitutional (1896).',0,'Plessy allowed segregation for nearly 60 years.'],
+  ['Segregated public schools are "inherently unequal" (1954).',1,'AP required case. Brown overturned Plessy in public education.'],
+  ['Bans discrimination in hotels, restaurants, and hiring based on race, color, religion, sex, or national origin.',2,'The Civil Rights Act of 1964 was passed using the Commerce Clause.'],
+  ['Ends literacy tests and sends federal examiners to register Black voters in the South.',3,'The Voting Rights Act of 1965 sharply increased Black voter registration.'],
+  ['Bans sex discrimination in schools that receive federal money, opening up girls\' sports.',4,'Title IX of the Education Amendments of 1972.'],
+  ['Thurgood Marshall argues this case for the NAACP.',1,'AP required case. Marshall later became the first Black Supreme Court justice.'],
+  ['Passed after the march from Selma to Montgomery.',3,'Selma pushed Congress to pass the Voting Rights Act.'],
+  ['Homer Plessy is arrested for sitting in a "whites-only" railroad car.',0,'His challenge failed in 1896.']]},
+ {name:'Level of scrutiny',ask:'Which level of scrutiny would a court use?',intro:'How hard does the government have to work to justify treating groups differently?',
+  hint:'Strict scrutiny: race, national origin, fundamental rights (compelling interest, narrowly tailored). Intermediate: sex/gender (important interest). Rational basis: most other laws, like age or income (any reasonable purpose).',
+  bins:['Strict scrutiny','Intermediate scrutiny','Rational basis'],layout:'pipe',cards:[
+  ['A law treats people differently by race.',0,'Racial classifications get strict scrutiny.'],
+  ['A law treats men and women differently.',1,'Sex-based classifications get intermediate scrutiny.'],
+  ['A law requires drivers to be at least 16.',2,'Age limits usually get rational basis review.'],
+  ['A law treats people differently by national origin.',0,'National origin gets strict scrutiny.'],
+  ['A tax law sets higher rates for people with higher incomes.',2,'Economic classifications get rational basis review.'],
+  ['A public military college admits only men.',1,'United States v. Virginia (1996) struck down VMI\'s men-only policy.'],
+  ['A state draws a congressional district using race as the main factor.',0,'AP required case (Shaw v. Reno). Race-based districting gets strict scrutiny.']]},
+ {name:'Affirmative action & women\'s rights',ask:'Which case or law is this?',intro:'Match each ruling or law on affirmative action and sex discrimination.',
+  hint:'Bakke (1978): no quotas, race can be a factor. Grutter (2003): diversity as a factor upheld. SFFA (2023): race-conscious admissions struck down. U.S. v. Virginia (1996): VMI must admit women. Reed v. Reed (1971): first sex-discrimination law struck down under the 14th.',
+  bins:['Regents v. Bakke','Grutter v. Bollinger','SFFA v. Harvard','United States v. Virginia','Reed v. Reed'],cards:[
+  ['Racial quotas are banned, but race can be one factor in admissions (1978).',0,'Bakke struck down a medical school\'s set-aside of 16 seats.'],
+  ['Michigan Law School may consider race as one factor to build a diverse class (2003).',1,'Grutter upheld a holistic use of race.'],
+  ['Race-conscious college admissions violate the Equal Protection Clause (2023).',2,'Students for Fair Admissions v. Harvard ended race-conscious admissions at Harvard and UNC.'],
+  ['Virginia Military Institute must admit women (1996).',3,'Justice Ginsburg wrote that the state lacked an "exceedingly persuasive justification."'],
+  ['A state can\'t automatically prefer men over women to manage a deceased person\'s estate (1971).',4,'Reed was the first time the Court struck down a law for sex discrimination.'],
+  ['This ruling effectively overruled Grutter v. Bollinger.',2,'SFFA said Grutter\'s approach couldn\'t continue.']]},
+ {name:'Movements and ideas',mc:true,intro:'The people and ideas behind the civil rights movement.',
+  hint:'De jure: segregation by law. De facto: segregation in practice. Civil disobedience: peacefully breaking unjust laws. The ERA passed Congress but was not ratified by enough states in time.',
+  cards:[
+  {q:'Segregation required by law, like Jim Crow laws, is called:',c:'De jure segregation',w:['De facto segregation','Affirmative action','Judicial restraint'],x:'De jure means "by law."'},
+  {q:'Schools that are segregated because of neighborhood housing patterns, not laws, show:',c:'De facto segregation',w:['De jure segregation','Selective incorporation','Gerrymandering'],x:'De facto means "in fact" or "in practice."'},
+  {q:'In Letter from Birmingham Jail, Dr. King argues people have a moral duty to:',c:'Disobey unjust laws peacefully and openly',w:['Obey every law no matter what','Use violence against unjust laws','Wait patiently for change'],x:'AP required document (1963). King defended nonviolent civil disobedience.'},
+  {q:'King wrote Letter from Birmingham Jail in response to:',c:'White clergymen who called his protests "unwise and untimely"',w:['A Supreme Court ruling','President Kennedy','The NAACP'],x:'King answered critics who told him to wait.'},
+  {q:'What happened to the Equal Rights Amendment?',c:'Congress passed it in 1972, but not enough states ratified it before the deadline',w:['It was ratified in 1972','The Supreme Court struck it down','Congress never voted on it'],x:'Its legal status is still debated, but it is not part of the Constitution as officially recognized.'},
+  {q:'Which 1963 law requires equal pay for men and women doing the same job?',c:'The Equal Pay Act',w:['Title IX','The Voting Rights Act','The 19th Amendment'],x:'The Equal Pay Act was an early federal law against sex discrimination.'},
+  {q:'Which 1990 law bans discrimination against people with disabilities?',c:'The Americans with Disabilities Act',w:['Title IX','The Civil Rights Act of 1964','The 26th Amendment'],x:'The ADA requires accessibility in public places and jobs.'},
+  {q:'The Emancipation Proclamation (1863) freed enslaved people in:',c:'States in rebellion against the Union',w:['Every state','Only the North','Only Washington, D.C.'],x:'AP required document (added for 2026-27). It applied to Confederate states; the 13th Amendment finished the job.'}]}],
+ bosses:[
+ {m:'Brown v. Board of Education',h:'Linda Brown, a Black third-grader in Topeka, Kansas, has to travel far to a segregated school even though a white school is much closer. The NAACP, led by Thurgood Marshall, combines her case with similar cases from three other states and Washington, D.C.',s:[
+  ['Which part of the Constitution did the NAACP argue segregation violated?','The 14th Amendment\'s Equal Protection Clause',['The 1st Amendment','The 10th Amendment','The Commerce Clause'],'AP required case (1954).'],
+  ['What did the Court rule?','"Separate educational facilities are inherently unequal"',['Separate schools are fine if equal','Only colleges must integrate','States may choose'],'The decision was unanimous, 9–0.'],
+  ['Which earlier case did Brown overturn in public education?','Plessy v. Ferguson',['Marbury v. Madison','McCulloch v. Maryland','Baker v. Carr'],'Plessy\'s "separate but equal" no longer applied to public schools.']]},
+ {m:'Letter from Birmingham Jail',h:'In April 1963, Dr. Martin Luther King Jr. is jailed for leading protests in Birmingham, Alabama, in defiance of a court order. Eight white clergymen publish a letter calling the protests "unwise and untimely." King writes his reply from his cell.',s:[
+  ['How does King answer the charge that he should wait?','"Justice too long delayed is justice denied"',['Protesters should wait for the courts','Change should come only through elections','Segregation will end on its own'],'AP required document. King argues Black Americans had waited long enough.'],
+  ['How does King tell just laws from unjust ones?','An unjust law degrades human personality and isn\'t in line with moral law',['Any law passed by a majority is just','Only federal laws are just','Unjust laws are the ones that are hard to follow'],'He says segregation laws are unjust because they degrade people.'],
+  ['What does King say about breaking an unjust law?','It must be done openly, lovingly, and with willingness to accept the penalty',['It should be done secretly','It justifies violence','It should never be done'],'This is nonviolent civil disobedience.']]},
+ {m:'SFFA v. Harvard',h:'Students for Fair Admissions sues Harvard and the University of North Carolina, arguing their admissions programs, which considered race as one factor, discriminate against Asian American applicants.',s:[
+  ['Which clause did SFFA say the UNC program violated?','The 14th Amendment\'s Equal Protection Clause',['The 1st Amendment','The Commerce Clause','The 10th Amendment'],'Harvard, as a private school, was challenged under Title VI of the Civil Rights Act, which the Court treated the same way.'],
+  ['How did the Court rule in 2023?','Race-conscious admissions programs are unconstitutional',['Quotas are required','Colleges must consider race','Only private colleges may consider race'],'The Court said the programs lacked measurable goals and used race negatively.'],
+  ['What can applicants still do under the ruling?','Write about how race affected their own lives',['Check a box for extra points','Apply only to certain schools','Nothing related to race'],'Colleges can consider an applicant\'s experiences, but not race itself.']]},
+ {m:'Title IX',h:'In 1971, a high school has a full boys\' basketball program but no girls\' team. Colleges spend far more on men\'s sports. In 1972, Congress passes Title IX.',s:[
+  ['What does Title IX ban?','Sex discrimination in education programs that receive federal money',['All private schools','Coed sports','Separate locker rooms'],'It applies to nearly every public school and college.'],
+  ['What was one major effect?','A huge increase in girls\' and women\'s sports participation',['The end of college sports','Fewer women in college','A ban on scholarships'],'Female high school athletes increased from fewer than 300,000 to millions.'],
+  ['Title IX is an example of which kind of civil rights action?','A law passed by Congress',['A Supreme Court ruling','An executive order','A constitutional amendment'],'Congress, not the courts, created Title IX.']]}]
+});

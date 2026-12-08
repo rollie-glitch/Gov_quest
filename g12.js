@@ -1,0 +1,77 @@
+/* Unit 12: Interest Groups and Public Policy (AP Unit 5 topics 5.5–5.7 linkage institutions, Federalist No. 10; AP Unit 4 policymaking) */
+CIV.unit({n:12,title:'Lobby Wars',neon:'#d17bff',ap:'AP Unit 5 · Political Participation: Interest Groups and Policy',
+ lede:'Thousands of groups want something from Washington. Sort the groups, pick their tactics, solve the free-rider problem, and push a policy from agenda to evaluation. Then read Madison on taming factions.',
+ hint:'Interest groups are linkage institutions: they connect people to government. They lobby, mobilize members, sue, file amicus briefs, and back candidates. Madison called them "factions" in Federalist No. 10.',
+ decks:[
+ {name:'Types of interest groups',ask:'What type of interest group is this?',intro:'Sort each group by what it fights for.',
+  hint:'Economic: business, labor, professional, and farm groups. Public interest: goals that benefit the public at large. Single-issue: one cause. Ideological: a broad liberal or conservative agenda. Governmental: states and cities lobbying Washington.',
+  bins:['Economic','Public interest','Single-issue','Ideological','Governmental'],cards:[
+  ['The U.S. Chamber of Commerce',0,'It represents business interests.'],
+  ['The AFL-CIO labor federation',0,'Labor unions are economic groups.'],
+  ['The American Medical Association',0,'Professional associations are economic groups.'],
+  ['Common Cause, which pushes for clean elections and government ethics',1,'Its goals benefit the public generally, not its members only.'],
+  ['The National Rifle Association (NRA)',2,'The NRA focuses on gun rights.'],
+  ['Mothers Against Drunk Driving (MADD)',2,'MADD focuses on one issue.'],
+  ['The National Conference of State Legislatures',4,'State and local governments lobby Washington too.'],
+  ['The American Conservative Union',3,'It promotes a broad conservative agenda.'],
+  ['The American Farm Bureau Federation',0,'Farm groups are economic groups.'],
+  ['Americans for Democratic Action, which supports a broad liberal agenda',3,'It promotes a broad ideological agenda.']]},
+ {name:'Group tactics',ask:'Which tactic is the group using?',intro:'Name the tactic each group is using to influence policy.',
+  hint:'Lobbying: direct contact with officials. Grassroots: mobilizing members to contact officials. Litigation: suing. Amicus brief: "friend of the court" filing. Electioneering: backing candidates with money, ads, endorsements.',
+  bins:['Lobbying','Grassroots mobilization','Litigation','Amicus curiae brief','Electioneering'],cards:[
+  ['A lobbyist meets with committee staff to share research on a bill.',0,'Direct contact with officials is lobbying.'],
+  ['A group asks its 2 million members to call their senators on the same day.',1,'Mobilizing members is grassroots lobbying.'],
+  ['The NAACP sues a school district over segregation.',2,'Going to court is litigation.'],
+  ['A group files a "friend of the court" brief in a Supreme Court case it isn\'t part of.',3,'That\'s an amicus curiae brief.'],
+  ['A group\'s PAC donates to candidates and runs ads for them.',4,'Backing candidates is electioneering.'],
+  ['A group\'s expert testifies at a congressional hearing.',0,'Testifying is a form of direct lobbying.'],
+  ['A group publishes a scorecard rating every member of Congress and urges members to vote accordingly.',4,'Scorecards and endorsements aim at elections.'],
+  ['Thousands of members flood a lawmaker\'s office with emails.',1,'Member pressure is grassroots mobilization.']]},
+ {name:'Group problems & theory',ask:'Which concept is this?',intro:'Why do some groups succeed while others struggle?',
+  hint:'Free rider problem: people benefit without joining. Selective benefits: perks only members get. Iron triangle: committee-agency-group alliance. Pluralism: many competing groups. Revolving door: officials becoming lobbyists.',
+  bins:['Free rider problem','Selective benefits','Iron triangle','Pluralism','Revolving door'],cards:[
+  ['Workers enjoy a raise won by the union without joining or paying dues.',0,'Benefiting without contributing is free riding.'],
+  ['AARP offers members discounts on hotels and insurance.',1,'Members-only perks are selective benefits.'],
+  ['A committee, an agency, and a group form a tight, lasting alliance.',2,'That three-way alliance is an iron triangle.'],
+  ['Many groups compete, and no single group wins all the time.',3,'Competition among many groups is pluralism.'],
+  ['A former senator becomes a lobbyist a year after leaving office.',4,'Moving from government to lobbying is the revolving door.'],
+  ['A public radio station gives tote bags and mugs to people who donate.',1,'Rewards for contributors are selective benefits.'],
+  ['Everyone breathes cleaner air, but only a few people donate to the environmental group that fought for it.',0,'Public goods invite free riders.']]},
+ {name:'The policy process',ask:'Which stage of the policy process is this?',intro:'Move each card to its stage in making public policy.',
+  hint:'Agenda setting: getting attention. Formulation: drafting options. Adoption: passing the law. Implementation: agencies carry it out. Evaluation: judging whether it worked.',
+  bins:['Agenda setting','Formulation','Adoption','Implementation','Evaluation'],layout:'pipe',cards:[
+  ['A crisis puts the issue at the top of the news and Congress\'s to-do list.',0,'Getting an issue noticed is agenda setting.'],
+  ['Committee members and experts draft different versions of a bill.',1,'Drafting proposals is formulation.'],
+  ['Congress passes the bill and the president signs it.',2,'Making it law is adoption.'],
+  ['The Department of Education writes rules and sends money to states.',3,'Agencies carrying out the law is implementation.'],
+  ['A study finds the program cut dropout rates by 5%.',4,'Measuring results is evaluation.'],
+  ['Interest groups hold press conferences to get lawmakers to pay attention to their issue.',0,'Drawing attention is agenda setting.'],
+  ['Inspectors begin visiting factories to enforce new safety rules.',3,'Enforcement is implementation.']]},
+ {name:'Linkage institutions',mc:true,intro:'Groups are one of several links between citizens and government.',
+  hint:'Linkage institutions: political parties, interest groups, elections, and the media. Interest groups focus on influencing policy; parties focus on winning elections.',
+  cards:[
+  {q:'Which of these is NOT a linkage institution?',c:'The Supreme Court',w:['Political parties','Interest groups','The media'],x:'Linkage institutions connect citizens to government: parties, groups, elections, media.'},
+  {q:'What is the main difference between an interest group and a political party?',c:'Interest groups try to influence policy; parties try to win elections',w:['Parties never support policies','Interest groups run candidates for office','There is no difference'],x:'Parties nominate candidates; groups pressure whoever wins.'},
+  {q:'Lobbyists who are paid to influence Congress must register under the:',c:'Lobbying Disclosure Act',w:['Pendleton Act','Hatch Act','War Powers Resolution'],x:'The 1995 law requires lobbyists to register and report.'},
+  {q:'Why do small, focused groups often beat large, unorganized ones?',c:'They have strong incentives to organize and fewer free riders',w:['They have more voters','The Constitution favors them','They don\'t need money'],x:'Concentrated benefits motivate members to act.'},
+  {q:'A tax-exempt political group that can raise unlimited money for issue ads is a:',c:'527 group',w:['Federal Election Commission','Political party','Cabinet department'],x:'527s are named for a section of the tax code.'},
+  {q:'Madison\'s word for an interest group in Federalist No. 10 is a:',c:'Faction',w:['Caucus','Delegation','Committee'],x:'AP required document. Madison worried about factions and how to control them.'},
+  {q:'Social Security sending checks to retirees is an example of which kind of policy?',c:'Redistributive policy',w:['Regulatory policy','Monetary policy','Foreign policy'],x:'Redistributive policies move resources from some groups to others.'}]}],
+ bosses:[
+ {m:'Federalist No. 10',h:'Madison warns that factions, groups united by an interest "adverse to the rights of other citizens," are "sown in the nature of man." The worst danger, he says, is a majority faction that oppresses the minority.',s:[
+  ['How does Madison say we should deal with factions?','Control their effects, since removing their causes would destroy liberty',['Ban all factions','Let the largest faction rule','Create a single national faction'],'AP required document.'],
+  ['Why does a large republic help?','So many factions exist that no one faction can easily dominate',['It has fewer factions','It lets the majority rule unchecked','It has no elections'],'Size multiplies interests.'],
+  ['How does today\'s world of interest groups reflect Madison\'s argument?','Thousands of groups compete, and no single one controls policy',['Only one group exists','Groups are banned from lobbying','Factions control all three branches'],'This is the pluralist view of American politics.']]},
+ {m:'The free-rider problem',h:'A wildlife group fights for a law protecting a local wetland. The law passes. Everyone in the region enjoys the wetland, but only 2% of residents ever donated to the group. The group is running out of money.',s:[
+  ['What problem is the group facing?','The free-rider problem',['The revolving door','An iron triangle','Gerrymandering'],'People enjoy the benefit without paying for it.'],
+  ['What is one way the group could attract more members?','Offer selective benefits, like free park passes for members',['Make the wetland private','Lobby to ban non-members','Stop all advertising'],'Members-only perks give people a reason to join.'],
+  ['Why do economic groups, like a trade association, have less trouble with free riders?','Their benefits are concentrated on a small number of members',['They are required by law','They have no members','They never lobby'],'When benefits are concentrated, each member has a bigger stake.']]},
+ {m:'MADD and the drinking age',h:'In 1980, after her daughter is killed by a drunk driver, Candy Lightner founds Mothers Against Drunk Driving. MADD members share their stories with the media, testify before Congress, and push for a national drinking age of 21.',s:[
+  ['What type of interest group is MADD?','Single-issue',['Economic','Governmental','Ideological'],'MADD focuses on one cause.'],
+  ['Sharing stories with the media to get the issue noticed is which stage of the policy process?','Agenda setting',['Implementation','Evaluation','Adoption'],'MADD made drunk driving a national priority.'],
+  ['In 1984, Congress pressured states to raise the drinking age to 21 by threatening to withhold highway money. This tool is an example of:','A categorical grant with conditions (fiscal federalism)',['A block grant with no rules','A constitutional amendment','An executive order'],'Conditions on federal money pushed every state to adopt age 21.']]},
+ {m:'A lobbying campaign',h:'A tech industry association wants Congress to block a proposed law. It hires former congressional staffers as lobbyists, asks its member companies\' employees to email lawmakers, runs ads in key districts, and plans to sue if the law passes.',s:[
+  ['Hiring former congressional staffers as lobbyists shows the:','Revolving door',['Free-rider problem','Gender gap','Rule of four'],'Insider experience is valuable to lobbying firms.'],
+  ['Asking employees to email lawmakers is:','Grassroots mobilization',['Electioneering','Litigation','An amicus brief'],'Members contacting officials is grassroots pressure.'],
+  ['Suing if the law passes would be which tactic?','Litigation',['Lobbying','Agenda setting','Logrolling'],'Courts are another venue for interest groups.']]}]
+});

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Civics Arcade</title>
+<meta name="claude:search" content="The Civics Arcade is a browser game for AP U.S. Government and Politics, styled as a neon arcade floor with twelve cabinets, one per unit, from Constitutional Underpinnings to Interest Groups. Each machine has sorting decks and case files aligned to the 2026-27 AP course, solo practice, timed class challenges with check codes, and a pixel-art battle quest called The New Republic.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arcade.css">
+<style>
+.hero{text-align:center;padding:clamp(30px,6vw,64px) 16px clamp(10px,3vw,24px)}
+.hero .logo{font-size:clamp(26px,6vw,58px)}
+.hero p{color:var(--soft);margin:16px auto 0;max-width:52ch}
+.coin{font-family:var(--px);font-size:12px;color:var(--gold);margin-top:18px;display:block}
+.floor{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-top:20px}
+.cab{--c:var(--gold);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;border-radius:22px 22px 10px 10px;background:linear-gradient(#1f1850,#120d33);border:3px solid var(--c);box-shadow:0 0 22px color-mix(in srgb,var(--c) 40%,transparent),inset 0 0 0 6px #0b0820;padding:12px;transition:transform .15s}
+.cab:hover{transform:translateY(-4px)}
+.cab .mq{font-family:var(--px);font-size:10px;text-align:center;padding:9px 6px;border-radius:12px 12px 4px 4px;background:var(--c);color:#120b2b;letter-spacing:.06em}
+.cab .scr{margin:10px 4px;border-radius:14px;background:radial-gradient(ellipse,#16104a,#05031a 80%);border:6px solid #2a2160;padding:16px 14px;min-height:150px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 0 24px #000}
+.cab h2{font-family:var(--px);font-size:16px;line-height:1.5;color:var(--c);text-shadow:0 0 10px color-mix(in srgb,var(--c) 80%,transparent)}
+.cab p{margin:0;color:var(--soft);font-size:15px}
+.cab .pnl{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 4px}
+.joy{width:34px;height:34px;position:relative}.joy::before{content:"";position:absolute;left:14px;top:4px;width:6px;height:22px;background:#9992c9;border-radius:3px}.joy::after{content:"";position:absolute;left:8px;top:0;width:18px;height:18px;border-radius:50%;background:var(--bad)}
+.btns{display:flex;gap:8px}.btns i{width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 50%,#000)}.btns i:nth-child(2){background:var(--cyan)}
+.go{font-family:var(--px);font-size:10px;color:var(--gold)}
+.cab.quest{margin-top:8px}.cab.quest .scr{min-height:0}
+.cab.off{filter:saturate(.35);opacity:.75;pointer-events:none}
+.cab.off .go{color:var(--soft)}
+.cab .apl{font-size:12px;color:var(--soft);opacity:.85;margin:0}
+.cab .fol{font-family:var(--px);font-size:8px;line-height:1.6;color:#120b2b;opacity:.75;display:block;margin-top:4px}
+.aptab{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.aptab td,.aptab th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.aptab th{color:var(--gold);font-weight:700}
+.teach{margin-top:34px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:20px}
+.teach h2{font-family:var(--px);font-size:14px;line-height:1.5;color:var(--gold)}
+.teach summary{cursor:pointer;font-family:var(--px);font-size:12px;color:var(--soft);min-height:44px;display:flex;align-items:center}
+.foot{color:var(--soft);font-size:14px;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="logo">CIVICS <span>ARCADE</span></div>
+  <p>Twelve machines, one for each unit of U.S. Government, aligned to the 2026-27 AP U.S. Government and Politics course. Pick a cabinet, practice solo, or take on your class in a challenge.</p>
+  <span class="coin blink">INSERT COIN TO PLAY</span>
+</section>
+<main class="wrap">
+  <a class="cab quest" href="quest.html" style="--c:#a3ff3c">
+    <div class="mq">QUEST MODE · ALL TWELVE UNITS</div>
+    <div class="scr"><h2>THE NEW REPUBLIC</h2><p>A post-apocalypse battle quest: twelve chapters, 120 enemies, one chapter per unit. Help the survivors of Haven build a government from scratch. Every right answer attacks with advantage. Build combos, find items, unlock badges. Each machine below also has its chapter as Battle Mode, with the same survivor.</p></div>
+    <div class="pnl"><span class="joy"></span><span class="go blink">PRESS START</span><span class="btns"><i></i><i></i></span></div></a>
+  <div class="floor" id="floor"></div>
+  <details class="teach">
+    <summary>TEACHER TOOLS</summary>
+    <h2 style="margin-top:8px">CHECK A CHALLENGE SCORE</h2>
+    <p class="meta">Enter the unit, name, set code, and score exactly as the student reported them. If the check code matches theirs, the score is genuine.</p>
+    <div class="grid2">
+      <div><label for="tUnit">Unit</label><select id="tUnit"></select></div>
+      <div><label for="tName">Student name</label><input id="tName" autocomplete="off"></div>
+      <div><label for="tSet">Set code</label><input id="tSet" autocomplete="off" placeholder="e.g. DEC7"></div>
+      <div><label for="tScore">Score</label><input id="tScore" inputmode="numeric" autocomplete="off"></div>
+    </div>
+    <p style="margin:16px 0 0">Expected check code: <span class="code" id="tCode">—</span></p>
+    <h2 style="margin-top:28px">AP REQUIRED CONTENT BY MACHINE</h2>
+    <p class="meta">Cards and case files on these items are marked ★ AP REQUIRED in the game. Required lists follow the 2026-27 AP U.S. Government and Politics Course and Exam Description (14 Supreme Court cases; 13 foundational documents, including the four added for 2026-27).</p>
+    <table class="aptab"><tr><th>Machine</th><th>Supreme Court cases</th><th>Foundational documents</th></tr>
+     <tr><td>1 · Founders' Workshop</td><td>—</td><td>Declaration of Independence, Gettysburg Address, Articles of Confederation, Constitution, Federalist 10, Brutus 1, Federalist 51</td></tr>
+     <tr><td>2 · Power Balance</td><td>McCulloch v. Maryland, U.S. v. Lopez, McDonald v. Chicago, Gideon v. Wainwright</td><td>Federalist 39</td></tr>
+     <tr><td>3 · Capitol Hill Run</td><td>Baker v. Carr, Shaw v. Reno</td><td>—</td></tr>
+     <tr><td>4 · Road to 270</td><td>Citizens United v. FEC</td><td>—</td></tr>
+     <tr><td>5 · The Oval Office</td><td>—</td><td>Federalist 70</td></tr>
+     <tr><td>6 · Agency Maze</td><td>—</td><td>—</td></tr>
+     <tr><td>7 · Court Is in Session</td><td>Marbury v. Madison, Brown v. Board</td><td>Federalist 78</td></tr>
+     <tr><td>8 · Free Speech Zone</td><td>Engel v. Vitale, Wisconsin v. Yoder, Tinker v. Des Moines, Schenck v. U.S., New York Times v. U.S., Citizens United v. FEC</td><td>—</td></tr>
+     <tr><td>9 · Search &amp; Seizure</td><td>Gideon v. Wainwright</td><td>—</td></tr>
+     <tr><td>10 · Equal Justice</td><td>Brown v. Board, Shaw v. Reno</td><td>Letter from Birmingham Jail, Emancipation Proclamation</td></tr>
+     <tr><td>11 · Opinion Machine</td><td>—</td><td>The Wealth of Nations (core principles)</td></tr>
+     <tr><td>12 · Lobby Wars</td><td>—</td><td>Federalist 10</td></tr></table>
+  </details>
+  <p class="foot">Scores stay on each player's device; nothing is sent anywhere.</p>
+</main>
+<script src="engine.js"></script>
+<script>
+{
+const MACHINES=[{"n": 1, "t": "Founders' Workshop", "c": "#ffd23f", "ap": "AP Unit 1 · Foundations of American Democracy", "f": "Constitutional Underpinnings", "d": "Sort democratic ideals, Articles vs. Constitution, and the Convention deals. Crack Federalist 10 and 51."}, {"n": 2, "t": "Power Balance", "c": "#35e0ff", "ap": "AP Units 1 & 3 · Federalism and Selective Incorporation", "f": "Federalism & Incorporation", "d": "Weigh national, shared, and state powers, follow federal grants, and track selective incorporation."}, {"n": 3, "t": "Capitol Hill Run", "c": "#ff4fd8", "ap": "AP Unit 2 · Interactions Among Branches: Congress", "f": "Congress", "d": "House or Senate? Push bills through the pipeline, spot incumbency advantages, and settle Baker and Shaw."}, {"n": 4, "t": "Road to 270", "c": "#ff9f1c", "ap": "AP Unit 5 · Political Participation: Elections", "f": "Primaries, Caucuses, E. College & Polls", "d": "Caucuses to the Electoral College: crunch 270 math, read polls, and follow the money after Citizens United."}, {"n": 5, "t": "The Oval Office", "c": "#a98bff", "ap": "AP Unit 2 · Interactions Among Branches: The Presidency", "f": "Presidency", "d": "Sort presidential roles, formal vs. informal powers, and checks. Argue Federalist 70."}, {"n": 6, "t": "Agency Maze", "c": "#2ee59d", "ap": "AP Unit 2 · Interactions Among Branches: The Bureaucracy", "f": "Bureaucracy", "d": "Find the right department, sort agency types, and break up iron triangles."}, {"n": 7, "t": "Court Is in Session", "c": "#ff4d6d", "ap": "AP Unit 2 · Interactions Among Branches: The Courts", "f": "Judicial Branch", "d": "Climb the court ladder, follow a case to a final opinion, and argue Marbury and Federalist 78."}, {"n": 8, "t": "Free Speech Zone", "c": "#a3ff3c", "ap": "AP Unit 3 · Civil Liberties: The First Amendment", "f": "1st Amendment", "d": "Five freedoms, two religion clauses, and the line between protected and unprotected speech."}, {"n": 9, "t": "Search & Seizure", "c": "#4da3ff", "ap": "AP Unit 3 · Civil Liberties: Rights of the Accused", "f": "4th Amendment", "d": "Warrant or no warrant? Name the exception, judge school searches, and apply the exclusionary rule."}, {"n": 10, "t": "Equal Justice", "c": "#ff8fb1", "ap": "AP Unit 3 · Civil Rights", "f": "Civil Rights, Aff. Action & Women's Rights", "d": "Amendments, landmark laws, levels of scrutiny, Brown, Birmingham Jail, and SFFA v. Harvard."}, {"n": 11, "t": "Opinion Machine", "c": "#ffe08a", "ap": "AP Unit 4 · American Political Ideologies and Beliefs", "f": "Political Socialization & Public Opinion", "d": "Agents of socialization, core values, ideology, economic theories, and polls you can trust."}, {"n": 12, "t": "Lobby Wars", "c": "#d17bff", "ap": "AP Unit 5 · Political Participation: Interest Groups and Policy", "f": "Interest Groups & Public Policy", "d": "Sort interest groups and tactics, solve the free-rider problem, and move policy through the cycle."}];
+const {esc,checkCode}=Arcade;
+document.getElementById('floor').innerHTML=MACHINES.map(m=>`<a class="cab" href="unit${m.n}.html" style="--c:${m.c}">
+  <div class="mq">UNIT ${m.n}<span class="fol">${esc(m.f.toUpperCase())}</span></div><div class="scr"><h2>${esc(m.t.toUpperCase())}</h2><p>${esc(m.d)}</p><p class="apl">${esc(m.ap)}</p></div>
+  <div class="pnl"><span class="joy"></span><span class="go blink">PRESS START</span><span class="btns"><i></i><i></i></span></div></a>`).join('');
+const sel=document.getElementById('tUnit');sel.innerHTML=MACHINES.map(m=>`<option value="${m.n}">Unit ${m.n}: ${esc(m.t)}</option>`).join('');
+const $=id=>document.getElementById(id);
+const tc=()=>{const n=$('tName').value,s=$('tSet').value,sc=$('tScore').value.replace(/[$,\s]/g,'');$('tCode').textContent=n.trim()&&s.trim()&&sc?checkCode(+sel.value,n,s,sc):'—'};
+['tUnit','tName','tSet','tScore'].forEach(id=>$(id).addEventListener('input',tc));
+}
+</script>
+</body>
+</html>

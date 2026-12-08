@@ -1,0 +1,71 @@
+/* Unit 5: Presidency (AP Unit 2 topics 2.4–2.7, Federalist No. 70) */
+CIV.unit({n:5,title:'The Oval Office',neon:'#a98bff',ap:'AP Unit 2 · Interactions Among Branches: The Presidency',
+ lede:'You\'ve just taken the oath. Sort your roles, tell formal powers from informal ones, and find out which branch can check you. Then argue Federalist No. 70\'s case for an "energetic" executive.',
+ hint:'Formal powers are written in Article II (veto, pardon, commander in chief, treaties, appointments). Informal powers grew over time (executive orders, executive agreements, signing statements, the bully pulpit).',
+ decks:[
+ {name:'Presidential roles',ask:'Which presidential role is this?',intro:'The president wears many hats. Which one is on now?',
+  hint:'Chief Executive: runs the executive branch. Commander in Chief: leads the military. Chief Diplomat: foreign relations. Chief Legislator: shapes laws. Chief of State: ceremonial head. Party Leader: leads the party.',
+  bins:['Chief Executive','Commander in Chief','Chief Diplomat','Chief Legislator','Chief of State','Party Leader'],cards:[
+  ['Orders the Navy to send ships to protect an ally.',1,'Directing the military is the Commander in Chief role.'],
+  ['Meets with the prime minister of Japan to discuss a trade deal.',2,'Dealing with foreign leaders is the Chief Diplomat role.'],
+  ['Pushes Congress to pass an education bill, then signs it.',3,'Shaping and signing legislation is the Chief Legislator role.'],
+  ['Throws the first pitch at a baseball game and lights the National Christmas Tree.',4,'Ceremonial duties belong to the Chief of State.'],
+  ['Issues an executive order telling agencies how to enforce a law.',0,'Directing the executive branch is the Chief Executive role.'],
+  ['Campaigns for members of his party before the midterm elections.',5,'Helping the party win is the Party Leader role.'],
+  ['Delivers the State of the Union address and proposes a budget.',3,'Setting a legislative agenda makes the president Chief Legislator.'],
+  ['Awards the Medal of Honor to a soldier.',4,'Honoring citizens on behalf of the nation is a Chief of State duty.'],
+  ['Fires the head of a federal agency.',0,'Managing the executive branch is the Chief Executive role.'],
+  ['Signs an executive agreement with Canada.',2,'Agreements with other nations are part of the Chief Diplomat role.']]},
+ {name:'Formal or informal?',ask:'Is this a formal or an informal power?',intro:'Is the power written in the Constitution or developed over time?',
+  hint:'Formal (Article II): veto, pardons, commander in chief, treaties, appointments, State of the Union. Informal: executive orders, executive agreements, signing statements, executive privilege, the bully pulpit.',
+  bins:['Formal (in the Constitution)','Informal (not in the Constitution)'],layout:'scale',cards:[
+  ['Vetoing a bill',0,'Article I, Section 7 gives the president the veto.'],
+  ['Issuing an executive order',1,'Executive orders aren\'t mentioned in the Constitution; they come from the power to execute the laws.'],
+  ['Granting a pardon',0,'Article II lets the president grant pardons for federal crimes.'],
+  ['Making an executive agreement with another country',1,'Executive agreements don\'t need Senate approval and aren\'t in the Constitution.'],
+  ['Appointing ambassadors with Senate consent',0,'Appointments are an Article II power.'],
+  ['Using the "bully pulpit" to rally public opinion',1,'Persuading the public is an informal power.'],
+  ['Negotiating treaties, with two-thirds Senate approval',0,'Treaty power is written in Article II.'],
+  ['Issuing a signing statement on how he\'ll enforce a law',1,'Signing statements are informal.'],
+  ['Commanding the armed forces',0,'Article II names the president commander in chief.'],
+  ['Claiming executive privilege to keep advisors\' conversations private',1,'Executive privilege is implied, not written. Courts limited it in U.S. v. Nixon.']]},
+ {name:'Checks on the president',ask:'Who is checking the president here?',intro:'Every power has a limit. Which one is at work?',
+  hint:'Congress: override vetoes, control money, reject treaties and nominees, impeach, War Powers Resolution. Courts: rule actions unconstitutional. Public and media: approval ratings and scrutiny.',
+  bins:['Congress','Courts','Public & media'],layout:'scale',cards:[
+  ['Two-thirds of both houses override a veto.',0,'A veto override is Congress\'s check.'],
+  ['Lawmakers refuse to fund a program the president wants.',0,'The power of the purse belongs to Congress.'],
+  ['A judge rules an executive order unconstitutional.',1,'Judicial review checks the executive.'],
+  ['The president\'s approval rating falls to 35%, and his party starts keeping its distance.',2,'Low approval weakens the president\'s influence.'],
+  ['The Senate refuses to ratify a treaty.',0,'Treaties need two-thirds of the Senate.'],
+  ['The Court orders the president to turn over recordings as evidence.',1,'In U.S. v. Nixon (1974), the Court limited executive privilege.'],
+  ['Investigative reporters uncover a scandal in the White House.',2,'A free press holds the president accountable.'],
+  ['The War Powers Resolution requires troops to come home within 60 days without approval.',0,'Congress passed it in 1973 to limit presidential war-making.']]},
+ {name:'Rules of the office',mc:true,intro:'Know the rules that come with the job.',
+  hint:'Qualifications: 35 years old, natural-born citizen, 14 years a resident. 22nd Amendment: two terms. 25th Amendment: disability and vice-presidential vacancies.',
+  cards:[
+  {q:'How old must a president be?',c:'35',w:['25','30','40'],x:'Article II requires the president to be at least 35.'},
+  {q:'Which amendment limits a president to two elected terms?',c:'22nd Amendment',w:['12th Amendment','25th Amendment','19th Amendment'],x:'The 22nd Amendment was ratified in 1951 after FDR won four terms.'},
+  {q:'If the president dies and the vice president takes over, who is next in line?',c:'The Speaker of the House',w:['The Secretary of State','The Senate majority leader','The Chief Justice'],x:'The line of succession goes VP, Speaker, president pro tempore of the Senate, then the Secretary of State.'},
+  {q:'A president has surgery and temporarily hands power to the vice president. Which amendment allows this?',c:'25th Amendment',w:['22nd Amendment','20th Amendment','12th Amendment'],x:'The 25th Amendment covers presidential disability.'},
+  {q:'Under the War Powers Resolution, how soon must the president notify Congress after sending troops into combat?',c:'Within 48 hours',w:['Within 30 days','Within 60 days','Before sending them'],x:'The president must notify Congress within 48 hours.'},
+  {q:'Which top officials need Senate confirmation?',c:'Cabinet secretaries',w:['The White House chief of staff','The press secretary','Speechwriters'],x:'Cabinet secretaries are confirmed. White House staff are not.'},
+  {q:'A president in the last months of a term, after a successor is elected, is called:',c:'A lame duck',w:['A pocket veto','A bully pulpit','A party whip'],x:'Lame ducks often have less influence.'},
+  {q:'What is the presidential "honeymoon"?',c:'The early months when a new president has high approval and influence',w:['A vacation after the inauguration','The time between election and inauguration','A president\'s final year'],x:'Presidents often try to pass major goals during the honeymoon.'}]}],
+ bosses:[
+ {m:'Federalist No. 70',h:'Hamilton writes that "energy in the executive is a leading character in the definition of good government." He argues for a single president rather than a council, because one person can act with "decision, activity, secrecy, and dispatch."',s:[
+  ['What kind of executive does Hamilton defend?','A single, energetic executive',['A three-person executive council','A weak executive chosen by Congress','A king with lifetime power'],'AP required document. Hamilton says unity creates energy.'],
+  ['Why does he think one person is better than a council?','One person can act quickly and be held accountable',['Councils are too expensive','One person can\'t be impeached','States prefer one leader'],'With one executive, the public knows exactly who to blame or praise.'],
+  ['Which group would most likely object to Hamilton\'s argument?','Anti-Federalists, who feared a president could become a king',['Federalists','The Supreme Court','Northern merchants'],'Anti-Federalists worried about concentrated power.']]},
+ {m:'United States v. Nixon',h:'In 1974, a special prosecutor investigating the Watergate break-in subpoenas tapes of President Nixon\'s Oval Office conversations. Nixon refuses, claiming executive privilege.',s:[
+  ['What power is Nixon claiming?','Executive privilege',['A pocket veto','Senatorial courtesy','The bully pulpit'],'Executive privilege keeps some White House talks confidential.'],
+  ['How did the Court rule?','Nixon had to turn over the tapes; privilege isn\'t absolute',['Nixon could keep the tapes','Only Congress could decide','The prosecutor was fired'],'The need for evidence in a criminal trial outweighed his general claim of privilege.'],
+  ['What happened shortly after?','Nixon resigned before he could be impeached and removed',['Nixon was impeached and removed','Congress pardoned Nixon','Nixon won reelection'],'He resigned in August 1974, the only president to do so.']]},
+ {m:'A veto showdown',h:'Congress passes a bill the president dislikes. He vetoes it. Supporters count votes: the full House has 435 members, and the Senate has 100.',s:[
+  ['How many House votes are needed to override if all 435 members vote?','290',['218','261','326'],'Two-thirds of 435 is 290.'],
+  ['How many Senate votes are needed if all 100 vote?','67',['51','60','75'],'Two-thirds of 100 rounds up to 67.'],
+  ['Why do most vetoes stand?','A two-thirds majority in both houses is very hard to reach',['Vetoes can\'t be overridden','The Supreme Court reviews every override','The vice president can block overrides'],'Only a small share of vetoes have ever been overridden.']]},
+ {m:'An executive order',h:'Congress won\'t pass a president\'s immigration plan. The president issues an executive order directing agencies to delay deportations for some immigrants. Several states sue.',s:[
+  ['Why do presidents use executive orders?','To act without waiting for Congress',['Because the Constitution requires them','To make treaties','To appoint judges'],'Executive orders let presidents move fast, especially during gridlock.'],
+  ['What is one weakness of governing by executive order?','A future president can reverse it',['It never takes effect','It must be approved by the Senate','It lasts only one week'],'Executive orders lack the permanence of laws.'],
+  ['Which branch can block the order if it exceeds the president\'s power?','The courts',['The Cabinet','State governors','The Federal Reserve'],'Courts can rule executive actions unconstitutional or beyond the law.']]}]
+});

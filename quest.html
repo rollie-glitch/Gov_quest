@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The New Republic | Civics Arcade</title>
+<meta name="claude:search" content="The New Republic is the quest mode of the Civics Arcade, a post-apocalypse pixel-art battle game for AP U.S. Government and Politics students. Each of twelve chapters is one unit: players help the town of Haven build a government and fight enemies like the Tyrant King and the Filibuster by answering government questions, and each correct answer attacks with advantage on a d20. Progress saves on the device.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arcade.css">
+<link rel="stylesheet" href="battle.css">
+</head>
+<body>
+<header class="marquee"><div class="wrap"><div><div class="logo">THE NEW <span>REPUBLIC</span></div><p>Civics Arcade · Quest mode</p></div><a class="home-btn" href="index.html">← All machines</a></div></header>
+<main class="wrap" id="root"></main>
+<script src="engine.js"></script>
+<script src="civ.js"></script>
+<script src="g1.js"></script><script src="g2.js"></script><script src="g3.js"></script><script src="g4.js"></script><script src="g5.js"></script><script src="g6.js"></script><script src="g7.js"></script><script src="g8.js"></script><script src="g9.js"></script><script src="g10.js"></script><script src="g11.js"></script><script src="g12.js"></script>
+<script src="art.js"></script>
+<script src="chapters.js"></script>
+<script src="battle.js"></script>
+<script>
+{
+const {esc,store}=Arcade;const {sprite,background}=QuestArt;
+const root=document.getElementById('root');
+const CH=window.CHAPTERS;
+const status=(H,c)=>{const s=H&&H.ch[c.n];return !s?'new':s.done?'done':(s.enc>0||s.phase!=='intro')?'going':'new'};
+const nextCh=H=>CH.find(c=>status(H,c)!=='done')||CH[0];
+const play=n=>Battle.mount(root,n,{exitLabel:'Back to the quest map',onExit:map});
+function title(){
+  window.BATTLE_ACTIVE=false;const H=Battle.load();
+  root.innerHTML=`<div class="bt"><section class="story"><div class="banner">${background('council')}<div class="lineup">${['baron','hero','king','dragon','emperor'].map(i=>`<div>${sprite(i)}</div>`).join('')}</div></div>
+   <span class="kick">A WASTELAND CIVICS QUEST · 12 CHAPTERS · 120 ENEMIES</span><h2>THE NEW REPUBLIC</h2>
+   <p>The world fell apart. The survivors of Haven have walls and water, but no government. Help them write a constitution, elect leaders, build courts, and protect everyone\'s rights. Each chapter is one unit of U.S. Government, and every enemy is beaten with civics.</p>
+   ${H?`<p class="meta">Survivor: <b>${esc(H.name)}</b> · ${H.settlers} citizens · ${CH.filter(c=>status(H,c)==='done').length}/12 chapters cleared</p>`:''}
+   <div class="row">${H?`<button class="btn" id="qCont">Continue: Chapter ${nextCh(H).n}</button><button class="btn ghost" id="qMap">Chapter map</button><button class="btn ghost" id="qNew">New survivor</button>`:'<button class="btn" id="qStart">Start the quest</button><button class="btn ghost" id="qMap">Chapter map</button>'}</div>
+   <p class="warn">Your survivor is shared with Battle Mode on every arcade machine. Progress saves on this device and browser only.</p></section></div>`;
+}
+function map(){
+  window.BATTLE_ACTIVE=false;const H=Battle.load(),nx=nextCh(H);
+  root.innerHTML=`<div class="bt"><section class="story"><span class="kick">THE NEW REPUBLIC</span><h2>CHAPTER MAP</h2><p>Play the chapters in order for the full story, or jump to the unit your class is on.</p>
+   <div class="chmap">${CH.map(c=>{const st=status(H,c),s=H&&H.ch[c.n],boss=c.enemies[9];return`<div class="ch ${st==='done'?'done':c===nx?'now':''}"><div class="face">${sprite(boss.sp,boss.rc)}</div>
+     <div class="t"><b>CHAPTER ${c.n}: ${esc(c.title.toUpperCase())}</b><small>${esc(c.unit)} · ${st==='done'?'Cleared ✓':st==='going'?`In progress: enemy ${Math.min(s.enc+1,10)}/10`:'Not started'}</small></div>
+     <button class="btn ${c===nx?'':'ghost'}" data-ch="${c.n}">${st==='done'?'Replay':st==='going'?'Continue':'Play'}</button></div>`}).join('')}</div>
+   <div class="row"><button class="btn ghost" id="qTitle">Back</button></div></section></div>`;
+}
+function confirmNew(){root.innerHTML=`<div class="bt"><section class="story"><h2>START OVER?</h2><p>This erases <b>${esc(Battle.load().name)}</b>, including every chapter, item, and badge, on this device and on every arcade machine. It can't be undone.</p>
+  <div class="row"><button class="btn" id="qErase">Erase my survivor</button><button class="btn ghost" id="qTitle">Keep my survivor</button></div></section></div>`}
+root.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.ch)return play(+t.dataset.ch);
+  const A={qStart:()=>play(1),qCont:()=>play(nextCh(Battle.load()).n),qMap:map,qTitle:title,qNew:confirmNew,qErase(){store.set('new-republic-v1','');title()}};
+  if(A[t.id])A[t.id]()});
+title();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* Unit 7: Judicial Branch (AP Unit 2 topics 2.8–2.11, Marbury v. Madison, Federalist No. 78) */
+CIV.unit({n:7,title:'Court Is in Session',neon:'#ff4d6d',ap:'AP Unit 2 · Interactions Among Branches: The Courts',
+ lede:'Climb the judicial ladder from trial court to the Supreme Court. Decide which court hears a case, follow it to a final opinion, and debate judicial activism versus restraint. Then argue Marbury v. Madison and Federalist No. 78.',
+ hint:'Judicial review comes from Marbury v. Madison. Federal judges serve for life ("good behavior"). Precedent and stare decisis guide rulings. The Court picks its cases through writs of certiorari.',
+ decks:[
+ {name:'Which court?',ask:'Which court system hears this case?',intro:'Does this case belong in federal court, state court, or either one?',
+  hint:'Federal: federal laws, the Constitution, U.S. as a party, disputes between states, ambassadors, maritime cases. State: most crimes and lawsuits under state law. Either: lawsuits between citizens of different states (diversity cases).',
+  bins:['Federal court','Either','State court'],layout:'scale',cards:[
+  ['A person is accused of counterfeiting U.S. money.',0,'Counterfeiting violates federal law.'],
+  ['A couple files for divorce.',2,'Family law is state law.'],
+  ['Two states sue each other over water rights.',0,'The Supreme Court has original jurisdiction in disputes between states.'],
+  ['A driver contests a speeding ticket.',2,'Traffic laws are state and local laws.'],
+  ['A person is charged with murder under Maryland law.',2,'Most crimes are prosecuted under state law.'],
+  ['A case involves an ambassador from France.',0,'Cases involving ambassadors go to federal court.'],
+  ['A crime happens on a U.S. Navy ship at sea.',0,'Maritime and military cases are federal.'],
+  ['Two businesses in the same town argue over a contract.',2,'Contract disputes under state law go to state court.'],
+  ['A citizen of Ohio sues a citizen of Texas for $100,000.',1,'In "diversity" cases over $75,000, the plaintiff can file in either system.']]},
+ {name:'The judicial ladder',ask:'Which level of court is this?',intro:'Place each card on the right rung of the court system.',
+  hint:'Trial courts (U.S. District Courts, 94 of them): witnesses, evidence, juries. Courts of appeals (13 circuits): panels review errors, no juries. Supreme Court: 9 justices, chooses its cases.',
+  bins:['Trial court','Court of appeals','Supreme Court'],layout:'pipe',cards:[
+  ['Witnesses testify and a jury decides whether the defendant is guilty.',0,'Trial courts find the facts.'],
+  ['A panel of three judges reviews whether the law was applied correctly. No jury, no witnesses.',1,'Appeals courts review legal errors.'],
+  ['Nine justices decide which cases to take and hear fewer than 100 a year.',2,'The Supreme Court chooses a small number of cases.'],
+  ['In the federal system there are 94 of these, called District Courts.',0,'U.S. District Courts are federal trial courts.'],
+  ['There are 13 of these federal circuits.',1,'The courts of appeals are organized into 13 circuits.'],
+  ['Its decisions are binding precedent on every lower court in the country.',2,'Supreme Court rulings bind all lower courts.'],
+  ['Has original jurisdiction in cases between states and cases involving ambassadors.',2,'Article III gives the Supreme Court original jurisdiction in these cases.']]},
+ {name:'Supreme Court process',ask:'Which step or term is this?',intro:'Follow a case through the highest court.',
+  hint:'Writ of certiorari: order to send up a case. Rule of four: 4 justices must agree to hear it. Majority opinion: the ruling. Concurring: agrees, different reasons. Dissenting: disagrees. Stare decisis: following precedent.',
+  bins:['Writ of certiorari','Rule of four','Majority opinion','Concurring opinion','Dissenting opinion','Stare decisis'],cards:[
+  ['The Court orders a lower court to send up the records of a case.',0,'A writ of certiorari means the Court will hear the case.'],
+  ['At least four justices must agree before the Court takes a case.',1,'That is the rule of four.'],
+  ['Explains the Court\'s decision and becomes binding precedent.',2,'The majority opinion is the official ruling.'],
+  ['A justice agrees with the outcome but for different reasons.',3,'That is a concurring opinion.'],
+  ['A justice disagrees with the ruling and explains why.',4,'Dissents can influence future courts.'],
+  ['Judges follow earlier rulings on similar cases.',5,'"Let the decision stand": stare decisis.'],
+  ['Years later, this kind of opinion is sometimes cited when the Court reverses itself.',4,'Today\'s dissent can become tomorrow\'s majority.'],
+  ['A lawyer files a petition asking the Court to hear her client\'s case.',0,'She is petitioning for a writ of certiorari.']]},
+ {name:'Judicial philosophy',ask:'Activism or restraint?',intro:'Does each card show judicial activism or judicial restraint?',
+  hint:'Activism: judges willing to strike down laws or overturn precedent to address problems. Restraint: judges defer to elected branches and precedent unless a law clearly violates the Constitution.',
+  bins:['Judicial activism','Judicial restraint'],layout:'scale',cards:[
+  ['Justices strike down a law, saying society\'s values have changed.',0,'Using the Court to change policy is judicial activism.'],
+  ['Justices let a law stand unless it clearly violates the Constitution.',1,'Deferring to elected lawmakers is judicial restraint.'],
+  ['Justices stick closely to precedent.',1,'Following stare decisis reflects restraint.'],
+  ['The Court issues a broad ruling that creates new national policy.',0,'Broad policy-making rulings are activist.'],
+  ['The Court refuses to decide a "political question" and leaves it to Congress.',1,'Staying out of political disputes is restraint.'],
+  ['Brown v. Board overturns Plessy v. Ferguson and orders schools desegregated.',0,'Overturning precedent to change society is often described as activism.']]},
+ {name:'Courts and the other branches',mc:true,intro:'How do courts fit into checks and balances?',
+  hint:'Presidents nominate judges and the Senate confirms them. Congress can create lower courts, change jurisdiction, impeach judges, and propose amendments. Courts rely on the executive to enforce rulings.',
+  cards:[
+  {q:'Who nominates federal judges?',c:'The president',w:['The Senate','The Chief Justice','State governors'],x:'Article II gives the president the power to nominate judges.'},
+  {q:'Who confirms federal judges?',c:'The Senate',w:['The House','The Supreme Court','Voters'],x:'Confirmation takes a Senate majority.'},
+  {q:'How long do federal judges serve?',c:'For life, during "good behavior"',w:['Six years','Ten years','Until age 70'],x:'Life tenure is meant to keep judges independent.'},
+  {q:'Who decides how many justices sit on the Supreme Court?',c:'Congress, by law',w:['The Constitution sets it at 9','The president','The Chief Justice'],x:'Congress has set the number at 9 since 1869.'},
+  {q:'Which is a way Congress can respond to a Supreme Court ruling it dislikes?',c:'Propose a constitutional amendment',w:['Veto the ruling','Fire the justices','Order a new trial'],x:'Amendments, new laws, and changes to jurisdiction are congressional checks.'},
+  {q:'A "friend of the court" brief filed by an outside group is called:',c:'An amicus curiae brief',w:['A writ of certiorari','A concurring opinion','A subpoena'],x:'Interest groups file amicus briefs to influence the Court.'},
+  {q:'The lawyer who argues for the U.S. government before the Supreme Court is the:',c:'Solicitor General',w:['Attorney General','Chief Justice','Speaker of the House'],x:'The Solicitor General is sometimes called the "tenth justice."'},
+  {q:'Why does the Court depend on the other branches?',c:'It can\'t enforce its own rulings',w:['It can\'t hear appeals','It has no judges','It meets only once a year'],x:'Federalist No. 78 notes that courts have "neither force nor will, but merely judgment."'}]}],
+ bosses:[
+ {m:'Marbury v. Madison',h:'On his last night in office in 1801, President John Adams appoints William Marbury as a justice of the peace. The new Secretary of State, James Madison, refuses to deliver the commission. Marbury asks the Supreme Court to order Madison to deliver it, using power given to the Court by the Judiciary Act of 1789.',s:[
+  ['Did Marbury have a right to his commission?','Yes, but the Court said it couldn\'t give him a remedy',['No, the appointment was illegal','Yes, and the Court forced Madison to deliver it','No, Adams wasn\'t president anymore'],'AP required case (1803). Marshall said Marbury was wronged.'],
+  ['Why couldn\'t the Court help him?','The part of the Judiciary Act giving the Court that power was unconstitutional',['Madison outranked the Court','Marbury filed too late','The Senate overruled the Court'],'Congress can\'t expand the Court\'s original jurisdiction beyond what Article III allows.'],
+  ['What lasting power did the case establish?','Judicial review: the power to strike down laws that violate the Constitution',['Executive privilege','The veto','Selective incorporation'],'Judicial review made the Court a coequal branch.']]},
+ {m:'Federalist No. 78',h:'Hamilton calls the judiciary the "least dangerous" branch. It has "no influence over either the sword or the purse" and has "neither force nor will, but merely judgment." He defends judges serving during "good behavior."',s:[
+  ['Why does Hamilton call the courts the "least dangerous" branch?','They control neither the military nor the money',['They have the most members','They are elected by the people','They can veto laws'],'AP required document. Courts depend on others to enforce rulings.'],
+  ['Why does he support life terms for judges?','To keep judges independent from political pressure',['To save money on elections','So presidents can control them','Because the Articles required it'],'Judges who don\'t face reelection can rule against popular opinion.'],
+  ['Hamilton argues courts should be able to declare laws void if they conflict with the Constitution. Which later case made this official?','Marbury v. Madison',['McCulloch v. Maryland','Brown v. Board','Baker v. Carr'],'Federalist No. 78 previewed judicial review.']]},
+ {m:'A Supreme Court vacancy',h:'A justice retires. The president announces a nominee, and the Senate Judiciary Committee schedules hearings. Interest groups launch ad campaigns for and against.',s:[
+  ['What happens at the Judiciary Committee hearings?','Senators question the nominee about her record and views',['The nominee hears a practice case','The House votes on the nominee','The Chief Justice interviews her'],'Committee hearings come before the full Senate vote.'],
+  ['How many Senate votes are needed to confirm her?','A simple majority',['Two-thirds','60 for cloture, then two-thirds','Three-fourths'],'Since 2017, Supreme Court nominees can\'t be filibustered.'],
+  ['Why do interest groups care so much about this one appointment?','Justices serve for life and shape policy for decades',['Justices write federal laws','Justices control the budget','Justices pick the next president'],'One appointment can tilt the Court for a generation.']]},
+ {m:'Brown v. Board and precedent',h:'In 1896, Plessy v. Ferguson upheld "separate but equal." In 1954, the Court hears Brown v. Board of Education, where Black students are barred from white public schools.',s:[
+  ['What did the Court do to Plessy in Brown?','Overturned it',['Upheld it','Ignored it','Extended it to colleges only'],'AP required case (Brown). "Separate educational facilities are inherently unequal."'],
+  ['Brown departed from which principle?','Stare decisis',['Judicial review','Federalism','Checks and balances'],'The Court chose not to follow its earlier precedent.'],
+  ['When the Court overturns precedent to address a social problem, critics often call it:','Judicial activism',['Judicial restraint','Senatorial courtesy','Executive privilege'],'Supporters and critics debate when overturning precedent is justified.']]}]
+});

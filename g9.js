@@ -1,0 +1,76 @@
+/* Unit 9: The Fourth Amendment (AP Unit 3 topics 3.9–3.10: due process, rights of the accused, privacy) */
+CIV.unit({n:9,title:'Search & Seizure',neon:'#4da3ff',ap:'AP Unit 3 · Civil Liberties: Rights of the Accused',
+ lede:'Officers are at the door. Do they need a warrant? Sort searches, name the exception, judge searches at school, and follow the exclusionary rule from Mapp v. Ohio to the cell phone in your pocket.',
+ hint:'The 4th Amendment bans "unreasonable searches and seizures." Warrants require probable cause, a judge, and a specific description. Evidence from illegal searches is usually excluded (Mapp v. Ohio).',
+ decks:[
+ {name:'Warrant needed?',ask:'Do police need a warrant here?',intro:'Decide whether the search requires a warrant.',
+  hint:'Homes, phones, and long-term tracking usually need a warrant. Exceptions: plain view, consent, emergencies (exigent circumstances), searches incident to arrest, stop-and-frisk, and things left in public like curbside trash.',
+  bins:['Warrant needed','No warrant needed'],layout:'scale',cards:[
+  ['Police want to search the inside of your home for stolen goods.',0,'Homes get the strongest protection.'],
+  ['During a traffic stop, an officer sees drugs on the passenger seat.',1,'Items in plain view can be seized.'],
+  ['You tell the officer, "Sure, go ahead and search my car."',1,'Voluntary consent removes the need for a warrant.'],
+  ['Police want to search the data on your phone after arresting you.',0,'Riley v. California (2014): police generally need a warrant for cell phone data.'],
+  ['Police chase a robbery suspect into a house.',1,'Hot pursuit is an exigent circumstance.'],
+  ['Police want to attach a GPS tracker to your car for a month.',0,'United States v. Jones (2012) treated this as a search.'],
+  ['An officer pats down the outer clothing of a man he reasonably suspects is armed.',1,'Terry v. Ohio (1968) allows a limited stop and frisk.'],
+  ['Police want months of your cell phone location history from the phone company.',0,'Carpenter v. United States (2018) required a warrant.'],
+  ['Officers dig through trash bags left at the curb for pickup.',1,'California v. Greenwood (1988): no expectation of privacy in curbside trash.'],
+  ['Police aim a thermal imager at a house to detect heat lamps used to grow marijuana.',0,'Kyllo v. United States (2001): this is a search of the home.']]},
+ {name:'Warrant exceptions',ask:'Which exception applies?',intro:'Police searched without a warrant. Name the exception that makes it legal.',
+  hint:'Plain view: obvious evidence seen from a lawful spot. Consent: permission. Exigent circumstances: emergency or evidence about to disappear. Incident to arrest: the person and area within reach. Stop and frisk: pat-down with reasonable suspicion.',
+  bins:['Plain view','Consent','Exigent circumstances','Incident to arrest','Stop and frisk'],cards:[
+  ['Officers hear screams inside a house and rush in.',2,'Emergencies justify immediate entry.'],
+  ['During a lawful visit, an officer spots a stolen TV on the counter.',0,'Evidence in plain view from a lawful position can be seized.'],
+  ['A driver agrees to let police search his trunk.',1,'Voluntary consent makes the search legal.'],
+  ['After handcuffing a suspect, police search his pockets.',3,'Searching a person you just lawfully arrested is allowed.'],
+  ['An officer watches a man case a store, stops him, and pats him down for weapons.',4,'Reasonable suspicion allows a limited frisk.'],
+  ['Police enter to stop a suspect from flushing drugs down the toilet.',2,'Destruction of evidence is an exigent circumstance.'],
+  ['A homeowner invites officers inside to look around.',1,'The homeowner consented.']]},
+ {name:'Searches at school',ask:'Is this school search reasonable?',intro:'Schools need only "reasonable suspicion," not probable cause. But there are limits.',
+  hint:'New Jersey v. T.L.O.: schools need reasonable suspicion, and the search must fit the reason. Drug testing athletes and students in activities is allowed. Strip-searching for minor items is not (Safford v. Redding).',
+  bins:['Reasonable','Unreasonable'],layout:'scale',cards:[
+  ['A principal searches a student\'s purse after a teacher catches her smoking in the bathroom.',0,'New Jersey v. T.L.O. (1985) upheld this search.'],
+  ['School officials strip-search a 13-year-old looking for ibuprofen.',1,'Safford v. Redding (2009): far too intrusive for the suspected item.'],
+  ['A school randomly drug-tests student athletes.',0,'Vernonia v. Acton (1995) allowed it.'],
+  ['A school randomly drug-tests students in any extracurricular activity.',0,'Board of Education v. Earls (2002) allowed it.'],
+  ['A school searches a locker after a credible tip that it holds a gun.',0,'A credible tip about a weapon provides reasonable suspicion.'],
+  ['A principal searches every student\'s phone because someone posted a mean comment online.',1,'Searching everyone without individual suspicion goes too far.']]},
+ {name:'Cases and terms',ask:'Which case or term is this?',intro:'Know the cases and vocabulary of the 4th Amendment.',
+  hint:'Mapp: exclusionary rule for states. Terry: stop and frisk. Katz: privacy protects people, not places. Probable cause: enough evidence for a warrant. Reasonable suspicion: lower standard for frisks and school searches.',
+  bins:['Mapp v. Ohio','Terry v. Ohio','Katz v. United States','Probable cause','Reasonable suspicion','Exclusionary rule'],cards:[
+  ['Illegally seized evidence can\'t be used in state courts.',0,'Mapp (1961) applied the exclusionary rule to the states.'],
+  ['Police may briefly stop and frisk someone they reasonably suspect is armed.',1,'Terry (1968) created the stop-and-frisk standard.'],
+  ['Wiretapping a public phone booth is a search: the 4th Amendment protects people, not places.',2,'Katz (1967) created the "reasonable expectation of privacy" test.'],
+  ['Enough facts that a reasonable person would believe a crime was committed.',3,'Judges need probable cause to issue a warrant.'],
+  ['A lower standard based on specific facts, enough for a frisk or school search.',4,'Reasonable suspicion is less than probable cause.'],
+  ['The rule that evidence from an illegal search is thrown out.',5,'The exclusionary rule discourages illegal searches.'],
+  ['Evidence found by following leads from an illegal search is also thrown out: "fruit of the poisonous tree."',5,'That doctrine extends the exclusionary rule.'],
+  ['A judge signs a warrant after an officer swears that an informant saw guns in the house.',3,'Sworn facts that point to a crime establish probable cause.']]},
+ {name:'Due process & the accused',mc:true,intro:'The 4th is one of several amendments that protect people accused of crimes.',
+  hint:'4th: searches. 5th: self-incrimination, double jeopardy, due process. 6th: lawyer, speedy public jury trial. 8th: no cruel and unusual punishment. Gideon applied the right to counsel to the states.',
+  cards:[
+  {q:'Which amendment protects against self-incrimination ("pleading the Fifth")?',c:'5th Amendment',w:['4th Amendment','6th Amendment','8th Amendment'],x:'The 5th Amendment says no one must be a witness against himself.'},
+  {q:'Which case requires states to provide a lawyer to felony defendants who can\'t afford one?',c:'Gideon v. Wainwright',w:['Mapp v. Ohio','Miranda v. Arizona','Terry v. Ohio'],x:'AP required case (1963). The 6th Amendment right to counsel was incorporated.'},
+  {q:'Police must tell suspects in custody about their right to remain silent and to a lawyer. Which case required this?',c:'Miranda v. Arizona',w:['Gideon v. Wainwright','Katz v. United States','Mapp v. Ohio'],x:'Miranda (1966) protects 5th Amendment rights during questioning.'},
+  {q:'Being tried twice for the same crime is banned by the:',c:'Double jeopardy clause of the 5th Amendment',w:['4th Amendment','8th Amendment','14th Amendment'],x:'Once acquitted, a person can\'t be retried for the same crime in the same jurisdiction.'},
+  {q:'What must a warrant describe?',c:'The specific place to be searched and things to be seized',w:['Every room in the neighborhood','Only the suspect\'s name','Nothing; any search is allowed'],x:'The 4th Amendment requires particular descriptions.'},
+  {q:'Which amendment bans "cruel and unusual punishments"?',c:'8th Amendment',w:['5th Amendment','6th Amendment','4th Amendment'],x:'The 8th also bans excessive bail and fines.'},
+  {q:'Police rely on a warrant they honestly believe is valid, but it has a clerical error. The evidence can still be used under the:',c:'Good-faith exception',w:['Plain view rule','Fruit of the poisonous tree','Double jeopardy clause'],x:'United States v. Leon (1984) created the good-faith exception.'}]}],
+ bosses:[
+ {m:'Mapp v. Ohio',h:'In 1957, Cleveland police force their way into Dollree Mapp\'s home looking for a bombing suspect. They wave a paper they claim is a warrant but never show it. They find no suspect but arrest her for obscene materials found in a basement trunk.',s:[
+  ['What was wrong with the search?','Police had no valid warrant',['Mapp wasn\'t home','The materials were in plain view','Mapp gave consent'],'The "warrant" was never produced in court.'],
+  ['What did the Supreme Court rule in 1961?','Illegally obtained evidence can\'t be used in state courts',['The search was legal','States don\'t have to follow the 4th Amendment','Mapp had to be retried'],'The exclusionary rule was applied to the states.'],
+  ['Mapp is an example of what process?','Selective incorporation through the 14th Amendment',['Judicial restraint','Reapportionment','Federal preemption'],'A Bill of Rights protection was applied to the states.']]},
+ {m:'New Jersey v. T.L.O.',h:'A teacher finds a 14-year-old smoking in the bathroom. The assistant principal searches her purse and finds cigarettes, rolling papers, marijuana, and a list of students who owed her money. She is charged in juvenile court.',s:[
+  ['What standard do schools need to search a student?','Reasonable suspicion',['Probable cause','A warrant signed by a judge','Parental permission'],'Schools have a lower standard than police.'],
+  ['How did the Court rule in 1985?','The search was reasonable, and the evidence could be used',['The search was illegal','Students have no 4th Amendment rights','Only police may search students'],'The search was justified at its start and reasonable in scope.'],
+  ['Why do schools get a lower standard?','They need to keep order and safety for many students',['Students aren\'t citizens','The 4th Amendment doesn\'t apply to minors','Schools are federal agencies'],'The Court balanced students\' privacy with the school\'s need for order.']]},
+ {m:'Riley v. California',h:'In 2009, police stop David Riley for expired registration, find guns in his car, and arrest him. Without a warrant, an officer goes through his smartphone and finds evidence linking him to a gang shooting.',s:[
+  ['What exception did the police rely on?','Search incident to arrest',['Plain view','Consent','Hot pursuit'],'Police can usually search a person they lawfully arrest.'],
+  ['How did the Court rule in 2014?','Police generally need a warrant to search a cell phone',['Phones can always be searched','Phones have no privacy','Only the FBI can search phones'],'Phones hold "the privacies of life."'],
+  ['Why are phones treated differently from a wallet?','They hold huge amounts of private information',['They are federal property','They can\'t hold evidence','They are too small to search'],'A phone search can reveal far more than a pocket search.']]},
+ {m:'A traffic stop',h:'An officer stops a car for speeding. While writing the ticket, she sees what looks like a bag of cocaine on the back seat. She searches the car and finds a stolen laptop in the trunk.',s:[
+  ['Was the initial stop legal?','Yes, speeding gives a lawful reason to stop the car',['No, police need a warrant to stop cars','No, speeding isn\'t a crime','Only if the driver agreed'],'A traffic violation justifies a stop.'],
+  ['What allowed the officer to search the car?','Probable cause from what she saw in plain view',['The driver\'s race','A hunch with no facts','A random checkpoint'],'The automobile exception allows searches with probable cause.'],
+  ['If a court finds the search illegal, what happens to the laptop as evidence?','It is excluded under the exclusionary rule',['It is used anyway','The driver gets it back and is fined','The officer is impeached'],'Illegally obtained evidence is usually thrown out.']]}]
+});
