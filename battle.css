@@ -128,3 +128,22 @@ details.wall{margin-top:18px}details.wall summary{cursor:pointer;font-family:var
  .lay-sticky .arena{height:190px}
  .arena.pip{width:min(300px,62vw);height:180px}
 }
+
+/* Answer popup: closed only by clicking the correct answer */
+.bpop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:#05031acc;backdrop-filter:blur(3px);animation:bpopIn .2s both}
+@keyframes bpopIn{from{opacity:0}to{opacity:1}}
+.bpop-card{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:linear-gradient(#1f1850,#120d33);border:3px solid var(--ok);border-radius:18px;padding:22px 22px 18px;box-shadow:0 20px 60px #000,0 0 30px #2ee59d55;display:flex;flex-direction:column;gap:12px;animation:bpopUp .25s both}
+.bpop-card.no{border-color:var(--bad);box-shadow:0 20px 60px #000,0 0 30px #ff4d6d55}
+@keyframes bpopUp{from{transform:translateY(16px) scale(.97)}to{transform:none}}
+.bpop-tag{font-family:var(--px);font-size:11px;line-height:1.6;color:var(--ok)}.bpop-card.no .bpop-tag{color:var(--bad)}
+.bpop-q{margin:0;background:#f6f1df;color:#1d1640;border-radius:12px;padding:14px 16px;font-size:18px;font-weight:600;line-height:1.35}
+.bpop-pick{margin:0;color:var(--soft);font-size:15px}.bpop-pick s{color:var(--bad);text-decoration-thickness:2px}
+.bpop-lab{font-family:var(--px);font-size:9px;line-height:1.6;color:var(--gold)}
+.bpop-ans{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 18px;border-radius:14px;border:3px solid var(--ok);background:#0f3d2c;color:#fff;font:inherit;font-size:20px;font-weight:800;text-align:left;cursor:pointer;box-shadow:0 5px 0 #0a6b45,0 0 18px #2ee59d66;animation:bpopPulse 1.6s ease-in-out infinite}
+.bpop-ans:hover{background:#13513a}.bpop-ans:active{transform:translateY(3px);box-shadow:0 2px 0 #0a6b45}
+.bpop-ans:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bpop-ans .ck{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#05231a;font-size:18px}
+@keyframes bpopPulse{50%{box-shadow:0 5px 0 #0a6b45,0 0 30px #2ee59daa}}
+.bpop-x{margin:0;font-size:16px;line-height:1.45}
+.bpop-roll{margin:0;color:var(--soft);font-size:14px;line-height:1.45;border-top:1px solid var(--line);padding-top:10px}
+@media(prefers-reduced-motion:reduce){.bpop,.bpop-card,.bpop-ans{animation:none}}
